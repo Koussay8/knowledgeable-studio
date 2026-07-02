@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "skills": {
+    "brand-discovery": {
+      "source": "rampstackco/claude-skills",
+      "sourceType": "github",
+      "skillPath": "skills/brand-discovery/SKILL.md",
+      "computedHash": "07d4ede6423aa5a46b8b43d44970b614f113d083868d192b695d46e4e59d4e55"
+    },
+    "brand-guidelines": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/brand-guidelines/SKILL.md",
+      "computedHash": "e48840db6ea772ceecdb68b4e50f8cc77e2534b7580aeaf4a6fe6ee7bd845d7d"
+    },
+    "brand-identity": {
+      "source": "rampstackco/claude-skills",
+      "sourceType": "github",
+      "skillPath": "skills/brand-identity/SKILL.md",
+      "computedHash": "4049e130d53e4ce22ea8b121bff0c21a5faa075736b950255a24d96d9fc95d52"
+    },
+    "brand-strategist": {
+      "source": "borghei/claude-skills",
+      "sourceType": "github",
+      "skillPath": "marketing/brand-strategist/SKILL.md",
+      "computedHash": "8af09f6eb824409b4bba45d65f41bfaf06fadc78f7d1cbdaead0b823055b43fc"
+    },
+    "marketing-research": {
+      "source": "ishwarjha/claude-marketing-research-skill",
+      "sourceType": "github",
+      "skillPath": "marketing-research/SKILL.md",
+      "computedHash": "1a8dbbd03f9fd9a9ea1974682db10b91df0253c73ba2aa3dbdd6469c0ce9d211"
+    },
+    "ui-ux-pro-max": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "computedHash": "c0e71f1ea9d80c74f710960c2b4d9ab0f8a6d14c331f8d361df2c28d1879846e"
+    }
+  }
+}

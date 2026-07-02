@@ -1,0 +1,162 @@
+<title>Knowledgeable.studio — Page d'accueil (test système)</title>
+<style>
+@font-face{
+  font-family:"Fraunces";
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-weight:600;
+  font-style:italic;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Karla";
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Karla";
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Karla";
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Mono";
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Mono";
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+:root{
+  --paper:#F4F5F1; --paper-raised:#FBFBF9; --ink:#1D1A17; --ink-soft:#6B675E; --line:#DDD9CD;
+  --marginalia:#A8763A; --marginalia-text:#7A5527; --ledger:#2C4A63;
+  --display:"Fraunces", ui-serif, Georgia, serif;
+  --body:"Karla", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box;}
+body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); line-height:1.55; -webkit-font-smoothing:antialiased; }
+a{ color:inherit; text-decoration:none; }
+
+.nav{ display:flex; align-items:center; justify-content:space-between; max-width:1080px; margin:0 auto; padding:1.4rem 1.5rem; }
+.brand{ display:flex; align-items:center; gap:0.6rem; }
+.brand svg{ width:26px; height:26px; }
+.brand span{ font-family:var(--display); font-weight:600; font-size:1.15rem; }
+.brand span .studio{ font-family:var(--body); font-weight:500; color:var(--ink-soft); font-size:0.72rem; }
+.nav-links{ display:flex; gap:1.8rem; font-size:0.88rem; color:var(--ink-soft); }
+.nav-cta{ font-weight:700; color:var(--ink); border:1.5px solid var(--ink); padding:0.5rem 1.1rem; border-radius:4px; }
+
+.hero{ max-width:780px; margin:0 auto; padding:4.5rem 1.5rem 3rem; text-align:left; }
+.hero .eyebrow{ font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--marginalia-text); margin-bottom:1rem; }
+.hero h1{ font-family:var(--display); font-weight:600; font-size:clamp(2.4rem,6vw,3.6rem); line-height:1.08; margin:0 0 1.2rem; letter-spacing:-0.015em; text-wrap:balance; }
+.hero h1 em{ font-style:italic; color:var(--marginalia-text); }
+.hero p{ font-size:1.15rem; color:var(--ink-soft); max-width:52ch; margin:0 0 1.8rem; }
+.hero-ctas{ display:flex; gap:0.9rem; align-items:center; }
+.btn-primary{ background:var(--marginalia); color:var(--ink); font-weight:700; padding:0.85rem 1.5rem; border-radius:5px; font-size:1rem; }
+.btn-ghost{ color:var(--ink-soft); font-size:0.92rem; border-bottom:1px solid var(--line); padding-bottom:2px; }
+
+.demo{ max-width:900px; margin:2rem auto 0; padding:0 1.5rem; }
+.demo-card{ border:1px solid var(--line); border-radius:10px; background:var(--paper-raised); padding:2rem; display:grid; grid-template-columns:1fr auto 1fr; gap:1.5rem; align-items:center; }
+@media (max-width:700px){ .demo-card{ grid-template-columns:1fr; } }
+.source-quote{ font-family:var(--display); font-style:italic; font-size:1.05rem; color:var(--ink-soft); border-left:2px solid var(--line); padding-left:1rem; }
+.arrow{ font-family:var(--mono); color:var(--marginalia-text); text-align:center; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; }
+.episode-card{ border:1px solid var(--line); border-radius:8px; padding:1rem 1.2rem; background:var(--paper); }
+.episode-card .k{ font-family:var(--mono); font-size:0.68rem; color:var(--marginalia-text); text-transform:uppercase; letter-spacing:0.05em; }
+.episode-card h4{ font-family:var(--display); font-weight:600; margin:0.3rem 0 0.5rem; font-size:1rem; }
+.wave{ display:flex; gap:2px; align-items:center; height:20px; }
+.wave span{ width:3px; background:var(--ledger); border-radius:2px; }
+
+.pillars{ max-width:1080px; margin:5rem auto 0; padding:0 1.5rem; display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; }
+@media (max-width:800px){ .pillars{ grid-template-columns:1fr 1fr; } }
+.pillar{ padding:1.4rem 0; border-top:2px solid var(--ink); }
+.pillar .num{ font-family:var(--mono); font-size:0.7rem; color:var(--marginalia-text); }
+.pillar h3{ font-family:var(--display); font-weight:600; font-size:1.05rem; margin:0.5rem 0 0.4rem; }
+.pillar p{ font-size:0.86rem; color:var(--ink-soft); margin:0; }
+
+footer{ max-width:1080px; margin:5rem auto 0; padding:2rem 1.5rem; border-top:1px solid var(--line); font-size:0.8rem; color:var(--ink-soft); }
+</style>
+
+<div class="nav">
+  <div class="brand">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M44 32 C60 32 71 43 71 58 C71 71 62 81 49 84 C58 75 62 66 62 57 C62 46 55 37 44 32 Z" fill="#A8763A"/>
+      <path d="M76 88 C60 88 49 77 49 62 C49 49 58 39 71 36 C62 45 58 54 58 63 C58 74 65 83 76 88 Z" fill="#1D1A17"/>
+    </svg>
+    <span>knowledgeable<span class="studio">.studio</span></span>
+  </div>
+  <div class="nav-links">
+    <span>Comment ça marche</span>
+    <span>Exemples</span>
+    <span>Tarifs</span>
+  </div>
+  <a class="nav-cta" href="#">Créer votre édition</a>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">L'édition audio de ce que vous publiez</div>
+  <h1>Votre dernier post,<br><em>en épisode.</em></h1>
+  <p>Aucun enregistrement, aucun montage, aucune conversion en PDF. Collez un lien, on en fait une conversation à deux voix — publiée aussi vite que vous appuyez sur envoyer.</p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="#">Transformer mon premier post</a>
+    <a class="btn-ghost" href="#">Écouter un exemple →</a>
+  </div>
+</div>
+
+<div class="demo">
+  <div class="demo-card">
+    <div class="source-quote">"Après dix ans à écrire sur l'IA, j'ai fini par comprendre que la meilleure distribution n'est pas un nouveau canal, c'est le même texte, prononcé."</div>
+    <div class="arrow">devient →</div>
+    <div class="episode-card">
+      <div class="k">Épisode · 8 min</div>
+      <h4>Le même texte, prononcé</h4>
+      <div class="wave" aria-hidden="true">
+        <span style="height:6px;"></span><span style="height:14px;"></span><span style="height:9px;"></span><span style="height:18px;"></span><span style="height:11px;"></span><span style="height:16px;"></span><span style="height:7px;"></span><span style="height:13px;"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pillars">
+  <div class="pillar"><div class="num">01</div><h3>N'importe quelle source</h3><p>Site, PDF, vidéo YouTube ou simple sujet — une seule édition.</p></div>
+  <div class="pillar"><div class="num">02</div><h3>Zéro production</h3><p>Pas de co-animateur, pas de calendrier d'enregistrement, pas de montage.</p></div>
+  <div class="pillar"><div class="num">03</div><h3>Sonne comme vous</h3><p>Pas les deux mêmes voix génériques entendues partout ailleurs.</p></div>
+  <div class="pillar"><div class="num">04</div><h3>Retour vers votre audience</h3><p>Chaque épisode porte votre nom, pas le nôtre.</p></div>
+</div>
+
+<footer>knowledgeable.studio — l'édition audio de ce que vous publiez</footer>

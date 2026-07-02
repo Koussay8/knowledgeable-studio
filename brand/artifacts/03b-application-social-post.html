@@ -1,0 +1,135 @@
+<title>Knowledgeable.studio — Post réseau social (test système)</title>
+<style>
+@font-face{
+  font-family:"Fraunces";
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-weight:600;
+  font-style:italic;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Karla";
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Karla";
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Karla";
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Mono";
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Mono";
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+:root{
+  --paper:#F4F5F1; --ink:#1D1A17; --ink-soft:#6B675E; --line:#DDD9CD;
+  --marginalia:#A8763A; --marginalia-text:#7A5527; --ledger:#2C4A63;
+  --display:"Fraunces", ui-serif, Georgia, serif;
+  --body:"Karla", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box;}
+body{ margin:0; background:#E8E6DF; font-family:var(--body); display:flex; flex-direction:column; align-items:center; gap:2rem; padding:3rem 1.5rem; }
+
+.frame-label{ font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); }
+
+.post-square{ width:420px; max-width:90vw; aspect-ratio:1/1; background:var(--ink); color:var(--paper); border-radius:12px; padding:2rem; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
+.post-square .quote-mark{ position:absolute; top:-20px; right:-10px; width:180px; height:180px; opacity:0.5; }
+.post-square .eyebrow{ font-family:var(--mono); font-size:0.66rem; text-transform:uppercase; letter-spacing:0.08em; color:#D8B98A; z-index:1; }
+.post-square .quote{ font-family:var(--display); font-style:italic; font-weight:500; font-size:1.5rem; line-height:1.28; margin:1rem 0; z-index:1; text-wrap:balance; }
+.post-square .foot{ display:flex; align-items:center; justify-content:space-between; z-index:1; }
+.post-square .brand{ display:flex; align-items:center; gap:0.5rem; font-family:var(--display); font-weight:600; font-size:0.95rem; }
+.post-square .brand svg{ width:20px; height:20px; }
+.post-square .dur{ font-family:var(--mono); font-size:0.75rem; color:#B9B6AD; }
+
+.avatar-row{ display:flex; gap:1.2rem; align-items:center; }
+.avatar{ border-radius:50%; background:var(--ink); display:flex; align-items:center; justify-content:center; }
+.avatar svg{ width:55%; height:55%; }
+.avatar.a64{ width:64px; height:64px; }
+.avatar.a40{ width:40px; height:40px; }
+.avatar.a16{ width:16px; height:16px; border-radius:4px; }
+
+.thread{ width:420px; max-width:90vw; background:#fff; border:1px solid var(--line); border-radius:12px; padding:1.2rem 1.4rem; }
+.thread .who{ display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem; }
+.thread .who .avatar{ width:30px; height:30px; }
+.thread .who b{ font-size:0.86rem; }
+.thread .who span{ font-size:0.8rem; color:var(--ink-soft); }
+.thread p{ font-size:0.92rem; color:var(--ink); margin:0 0 0.8rem; }
+.thread .chip{ display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--mono); font-size:0.72rem; background:var(--paper); border:1px solid var(--line); padding:0.3rem 0.6rem; border-radius:20px; }
+</style>
+
+<div class="frame-label">01 — Carré 1:1, citation-source mise en scène</div>
+<div class="post-square">
+  <svg class="quote-mark" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M44 32 C60 32 71 43 71 58 C71 71 62 81 49 84 C58 75 62 66 62 57 C62 46 55 37 44 32 Z" fill="#A8763A"/>
+    <path d="M76 88 C60 88 49 77 49 62 C49 49 58 39 71 36 C62 45 58 54 58 63 C58 74 65 83 76 88 Z" fill="#F4F5F1"/>
+  </svg>
+  <div class="eyebrow">Nouvel épisode</div>
+  <div class="quote">"La meilleure distribution n'est pas un nouveau canal, c'est le même texte, prononcé."</div>
+  <div class="foot">
+    <div class="brand">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M44 32 C60 32 71 43 71 58 C71 71 62 81 49 84 C58 75 62 66 62 57 C62 46 55 37 44 32 Z" fill="#A8763A"/><path d="M76 88 C60 88 49 77 49 62 C49 49 58 39 71 36 C62 45 58 54 58 63 C58 74 65 83 76 88 Z" fill="#F4F5F1"/></svg>
+      knowledgeable.studio
+    </div>
+    <span class="dur">8 min</span>
+  </div>
+</div>
+
+<div class="frame-label">02 — Test d'avatar à 64px / 40px / 16px</div>
+<div class="avatar-row">
+  <div class="avatar a64"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M44 32 C60 32 71 43 71 58 C71 71 62 81 49 84 C58 75 62 66 62 57 C62 46 55 37 44 32 Z" fill="#A8763A"/><path d="M76 88 C60 88 49 77 49 62 C49 49 58 39 71 36 C62 45 58 54 58 63 C58 74 65 83 76 88 Z" fill="#F4F5F1"/></svg></div>
+  <div class="avatar a40"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M44 32 C60 32 71 43 71 58 C71 71 62 81 49 84 C58 75 62 66 62 57 C62 46 55 37 44 32 Z" fill="#A8763A"/><path d="M76 88 C60 88 49 77 49 62 C49 49 58 39 71 36 C62 45 58 54 58 63 C58 74 65 83 76 88 Z" fill="#F4F5F1"/></svg></div>
+  <div class="avatar a16"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M44 32 C60 32 71 43 71 58 C71 71 62 81 49 84 C58 75 62 66 62 57 C62 46 55 37 44 32 Z" fill="#A8763A"/><path d="M76 88 C60 88 49 77 49 62 C49 49 58 39 71 36 C62 45 58 54 58 63 C58 74 65 83 76 88 Z" fill="#F4F5F1"/></svg></div>
+</div>
+
+<div class="frame-label">03 — Fil de réponse (Reddit / X)</div>
+<div class="thread">
+  <div class="who">
+    <div class="avatar a40"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M44 32 C60 32 71 43 71 58 C71 71 62 81 49 84 C58 75 62 66 62 57 C62 46 55 37 44 32 Z" fill="#A8763A"/><path d="M76 88 C60 88 49 77 49 62 C49 49 58 39 71 36 C62 45 58 54 58 63 C58 74 65 83 76 88 Z" fill="#F4F5F1"/></svg></div>
+    <b>knowledgeable.studio</b><span>@knowledgeablestudio</span>
+  </div>
+  <p>On a transformé notre propre archive Substack en édition audio pour tester le produit sur nous-mêmes. Douze épisodes en une après-midi, sans toucher un micro.</p>
+  <span class="chip">▶ écouter l'archive</span>
+</div>

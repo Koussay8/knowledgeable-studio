@@ -1,0 +1,193 @@
+<title>Knowledgeable.studio — Interface produit (test système)</title>
+<style>
+@font-face{
+  font-family:"Fraunces";
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-weight:600;
+  font-style:italic;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Karla";
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Karla";
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"Karla";
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Mono";
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Mono";
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+  src:url(data:font/woff2;base64,[BASE64_WOFF2_OMITTED_FOR_READABILITY]) format("woff2");
+}
+:root{
+  --paper:#F4F5F1; --paper-raised:#FFFFFF; --ink:#1D1A17; --ink-soft:#6B675E; --line:#DDD9CD;
+  --marginalia:#A8763A; --marginalia-text:#7A5527; --ledger:#2C4A63;
+  --good:#3F7D4E; --risk:#A33B2E;
+  --display:"Fraunces", ui-serif, Georgia, serif;
+  --body:"Karla", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box;}
+body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); -webkit-font-smoothing:antialiased; }
+
+.appbar{ display:flex; align-items:center; justify-content:space-between; padding:0.9rem 1.4rem; border-bottom:1px solid var(--line); background:var(--paper-raised); }
+.appbar .brand{ display:flex; align-items:center; gap:0.5rem; font-family:var(--display); font-weight:600; }
+.appbar .brand svg{ width:20px; height:20px; }
+.appbar .user{ width:28px; height:28px; border-radius:50%; background:var(--line); }
+
+.shell{ max-width:760px; margin:0 auto; padding:2.2rem 1.4rem 4rem; }
+
+.step-label{ font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--marginalia-text); margin-bottom:0.5rem; }
+h1{ font-family:var(--display); font-weight:600; font-size:1.6rem; margin:0 0 1.6rem; }
+
+.dropzone{ border:1.5px dashed var(--line); border-radius:10px; padding:2.2rem; text-align:center; background:var(--paper-raised); transition:border-color 240ms var(--ease); }
+.dropzone:hover{ border-color:var(--marginalia); }
+.dropzone svg{ width:32px; height:32px; margin-bottom:0.8rem; }
+.dropzone p{ margin:0 0 0.3rem; font-weight:700; }
+.dropzone span{ font-size:0.85rem; color:var(--ink-soft); }
+
+.source-tabs{ display:flex; gap:0.5rem; margin-top:1rem; }
+.tab{ font-size:0.82rem; padding:0.4rem 0.8rem; border-radius:20px; border:1px solid var(--line); color:var(--ink-soft); }
+.tab.active{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+
+.gen-card{ margin-top:1.6rem; border:1px solid var(--line); border-radius:10px; background:var(--paper-raised); padding:1.4rem 1.5rem; }
+.gen-card .row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem; }
+.gen-card h3{ font-family:var(--display); font-weight:600; font-size:1.05rem; margin:0; }
+.gen-card .url{ font-family:var(--mono); font-size:0.78rem; color:var(--ink-soft); }
+.btn{ background:var(--marginalia); color:var(--ink); font-weight:700; font-size:0.9rem; padding:0.65rem 1.2rem; border-radius:5px; border:none; cursor:pointer; }
+.btn:focus-visible{ outline:2px solid var(--ledger); outline-offset:2px; }
+.btn-outline{ background:transparent; border:1.5px solid var(--ink); color:var(--ink); font-weight:700; font-size:0.85rem; padding:0.55rem 1rem; border-radius:5px; }
+
+/* two-voice player */
+.player{ margin-top:2rem; border:1px solid var(--line); border-radius:10px; background:var(--paper-raised); overflow:hidden; }
+.player-head{ padding:1.2rem 1.5rem; border-bottom:1px solid var(--line); }
+.player-head .k{ font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--marginalia-text); }
+.player-head h3{ font-family:var(--display); font-weight:600; font-size:1.15rem; margin:0.3rem 0 0; }
+
+.turns{ padding:1.2rem 1.5rem; display:flex; flex-direction:column; gap:0.9rem; }
+.turn{ display:grid; grid-template-columns:70px 1fr; gap:0.9rem; align-items:start; opacity:0.55; }
+.turn.speaking{ opacity:1; }
+.turn .voice-tag{ font-family:var(--mono); font-size:0.72rem; text-align:right; padding-top:0.15rem; color:var(--ink-soft); }
+.turn.speaking .voice-tag.a{ color:var(--marginalia-text); font-weight:700; }
+.turn.speaking .voice-tag.b{ color:var(--ledger); font-weight:700; }
+.turn .bubble{ border-radius:8px; padding:0.7rem 0.9rem; font-size:0.9rem; border:1px solid var(--line); background:var(--paper); }
+.turn.speaking .bubble.a{ border-color:var(--marginalia); background:#FBF3E8; }
+.turn.speaking .bubble.b{ border-color:var(--ledger); background:#EAF0F3; }
+
+.transport{ display:flex; align-items:center; gap:1rem; padding:1rem 1.5rem; border-top:1px solid var(--line); background:var(--paper); }
+.transport button{ background:none; border:none; cursor:pointer; }
+.transport .progress{ flex:1; height:4px; background:var(--line); border-radius:2px; position:relative; }
+.transport .progress .fill{ position:absolute; left:0; top:0; bottom:0; width:38%; background:var(--ledger); border-radius:2px; }
+.transport .time{ font-family:var(--mono); font-size:0.75rem; color:var(--ink-soft); }
+
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+</style>
+
+<div class="appbar">
+  <div class="brand">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M44 32 C60 32 71 43 71 58 C71 71 62 81 49 84 C58 75 62 66 62 57 C62 46 55 37 44 32 Z" fill="#A8763A"/><path d="M76 88 C60 88 49 77 49 62 C49 49 58 39 71 36 C62 45 58 54 58 63 C58 74 65 83 76 88 Z" fill="#1D1A17"/></svg>
+    knowledgeable
+  </div>
+  <div class="user"></div>
+</div>
+
+<div class="shell">
+  <div class="step-label">Étape 1 — Source</div>
+  <h1>Choisissez ce que vous voulez publier en audio</h1>
+
+  <div class="dropzone">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#A8763A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 0.8rem; display:block;"><path d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+    <p>Collez un lien, un PDF ou une vidéo YouTube</p>
+    <span>maximumeffort.substack.com/p/latest</span>
+  </div>
+  <div class="source-tabs">
+    <span class="tab active">Site / URL</span>
+    <span class="tab">PDF</span>
+    <span class="tab">YouTube</span>
+    <span class="tab">Sujet libre</span>
+  </div>
+
+  <div class="gen-card">
+    <div class="row">
+      <div>
+        <h3>Le même texte, prononcé</h3>
+        <div class="url">source: maximumeffort.substack.com/p/latest</div>
+      </div>
+      <button class="btn">Générer l'épisode</button>
+    </div>
+    <span style="font-size:0.82rem; color:var(--ink-soft);">≈ 8 minutes estimées · 2 voix</span>
+  </div>
+
+  <div class="player">
+    <div class="player-head">
+      <div class="k">Épisode généré</div>
+      <h3>Le même texte, prononcé</h3>
+    </div>
+    <div class="turns">
+      <div class="turn speaking">
+        <span class="voice-tag a">Voix A</span>
+        <div class="bubble a">Après dix ans à écrire sur l'IA, l'auteur en arrive à une conclusion à contre-courant...</div>
+      </div>
+      <div class="turn">
+        <span class="voice-tag b">Voix B</span>
+        <div class="bubble b">Laquelle exactement ?</div>
+      </div>
+      <div class="turn">
+        <span class="voice-tag a">Voix A</span>
+        <div class="bubble a">Que la meilleure distribution n'est pas un nouveau canal — c'est le même texte, prononcé.</div>
+      </div>
+    </div>
+    <div class="transport">
+      <button aria-label="Lecture"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1D1A17"><path d="M6 4v16l12-8z"/></svg></button>
+      <div class="progress"><div class="fill"></div></div>
+      <span class="time">03:04 / 08:12</span>
+    </div>
+  </div>
+
+  <p style="font-size:0.8rem; color:var(--ink-soft); margin-top:1rem;">Note de test : un seul marqueur de voix est coloré à la fois (celui qui parle) — la voix silencieuse repasse en gris neutre, conformément à la correction du journal de friction sur l'effet "drapeau".</p>
+</div>

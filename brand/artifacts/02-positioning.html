@@ -1,0 +1,246 @@
+<title>Knowledgeable.studio — Positionnement de marque</title>
+<style>
+  :root{
+    --paper:#F5F4F0;
+    --paper-raised:#FBFAF7;
+    --ink:#191817;
+    --ink-soft:#5B564E;
+    --line:#DEDAD1;
+    --voice-a:#B84A24;
+    --voice-a-tint:#F1DFD3;
+    --voice-b:#1F6F6B;
+    --voice-b-tint:#DCE9E7;
+    --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  body{ background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.55; -webkit-font-smoothing:antialiased; padding:0 0 6rem; }
+  ::selection{ background:var(--voice-a-tint); color:var(--ink); }
+  a{ color:var(--voice-b); }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--voice-b); outline-offset:3px; }
+
+  .masthead{ max-width:920px; margin:0 auto; padding:3.5rem 1.5rem 2.5rem; border-bottom:1px solid var(--line); }
+  .kicker{ font-family:var(--mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); display:flex; gap:0.6rem; align-items:center; margin-bottom:1rem; }
+  .kicker .dot{ width:6px; height:6px; border-radius:50%; background:var(--voice-a); display:inline-block; }
+  h1{ font-family:var(--serif); font-weight:500; font-size:clamp(1.9rem, 4vw, 2.6rem); line-height:1.14; margin:0 0 0.9rem; text-wrap:balance; letter-spacing:-0.01em; }
+  .subhead{ font-size:1.05rem; color:var(--ink-soft); max-width:58ch; margin:0; }
+  .audience-lock{
+    margin-top:1.6rem; display:flex; gap:0.9rem; align-items:center; padding:0.9rem 1.1rem;
+    border:1px solid var(--voice-a); border-radius:5px; background:var(--voice-a-tint);
+  }
+  .audience-lock .ico{ font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--voice-a); white-space:nowrap; }
+  .audience-lock p{ margin:0; font-size:0.88rem; color:var(--ink); }
+
+  section{ max-width:920px; margin:0 auto; padding:3rem 1.5rem 0; }
+  .eyebrow{ font-family:var(--mono); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--voice-a); margin:0 0 0.6rem; display:flex; align-items:center; gap:0.5rem; }
+  .eyebrow::after{ content:""; flex:1; height:1px; background:var(--line); }
+  h2{ font-family:var(--serif); font-weight:500; font-size:1.45rem; margin:0 0 1rem; letter-spacing:-0.01em; }
+  h3{ font-family:var(--serif); font-weight:500; font-size:1.08rem; margin:0 0 0.4rem; }
+  p{ margin:0 0 0.9rem; max-width:70ch; }
+  .lede{ font-size:1.03rem; color:var(--ink-soft); max-width:66ch; }
+
+  .why-box{
+    margin-top:0.5rem; padding:0.8rem 1rem; border-left:3px solid var(--voice-b); background:var(--voice-b-tint);
+    border-radius:0 4px 4px 0; font-size:0.87rem; max-width:70ch;
+  }
+  .why-box b{ font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--voice-b); display:block; margin-bottom:0.3rem; }
+
+  .positioning-block{
+    border:1px solid var(--line); border-radius:6px; background:var(--paper-raised); padding:1.8rem 1.9rem;
+    font-family:var(--serif); font-size:1.18rem; line-height:1.65; margin-top:1rem;
+  }
+  .positioning-block .slot{ color:var(--voice-a); font-style:italic; }
+  .positioning-block .line{ display:block; margin-bottom:0.35rem; }
+  .positioning-block .line:last-child{ margin-bottom:0; }
+
+  .only-we-test{ display:flex; gap:1rem; margin-top:1.3rem; flex-wrap:wrap; }
+  .test-card{ flex:1; min-width:220px; border:1px solid var(--line); border-radius:5px; padding:0.9rem 1rem; background:var(--paper-raised); }
+  .test-card h4{ font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; margin:0 0 0.4rem; color:var(--ink-soft); }
+  .test-card p{ font-size:0.86rem; margin:0; }
+  .test-card.fail{ border-color:#E3B7A9; }
+  .test-card.fail h4{ color:var(--risk, #A33B2E); }
+  .test-card.pass{ border-color:var(--voice-b); }
+  .test-card.pass h4{ color:var(--voice-b); }
+
+  .values-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-top:1.3rem; }
+  @media (max-width:640px){ .values-grid{ grid-template-columns:1fr; } }
+  .value-card{ border:1px solid var(--line); border-radius:6px; padding:1.3rem 1.4rem; background:var(--paper-raised); position:relative; }
+  .value-num{ font-family:var(--mono); font-size:0.72rem; color:var(--voice-a); letter-spacing:0.05em; }
+  .value-card h3{ margin:0.3rem 0 0.5rem; }
+  .value-card p{ font-size:0.9rem; margin:0 0 0.7rem; }
+
+  .scrollbox{ overflow-x:auto; border:1px solid var(--line); border-radius:4px; background:var(--paper-raised); margin-top:1.2rem; }
+  table{ border-collapse:collapse; width:100%; min-width:600px; font-size:0.85rem; }
+  th, td{ text-align:left; padding:0.65rem 0.9rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th{ font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); background:var(--paper); }
+  tbody tr:last-child td{ border-bottom:none; }
+
+  .category-claim{
+    margin-top:1rem; padding:1.4rem 1.6rem; border:1px solid var(--voice-a); border-radius:6px;
+    background:linear-gradient(180deg, var(--voice-a-tint) 0%, var(--paper-raised) 110px);
+  }
+  .category-claim .term{ font-family:var(--serif); font-size:1.6rem; font-weight:500; color:var(--ink); margin:0.2rem 0 0.6rem; }
+
+  .architecture-diagram{
+    margin-top:1.3rem; border:1px solid var(--line); border-radius:6px; padding:1.5rem; background:var(--paper-raised);
+    font-family:var(--mono); font-size:0.82rem;
+  }
+  .arch-master{ display:inline-block; padding:0.4rem 0.9rem; border:1.5px solid var(--ink); border-radius:4px; font-weight:600; margin-bottom:1rem; }
+  .arch-channels{ display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:0.5rem; }
+  .arch-channel{ padding:0.35rem 0.7rem; border:1px dashed var(--line); border-radius:20px; background:var(--paper); font-size:0.78rem; }
+
+  .voice-table td:first-child{ font-family:var(--mono); font-size:0.8rem; white-space:nowrap; font-weight:600; }
+
+  footer{ max-width:920px; margin:3.5rem auto 0; padding:1.6rem 1.5rem 0; border-top:1px solid var(--line); font-size:0.78rem; color:var(--ink-soft); }
+</style>
+
+<div class="masthead">
+  <div class="kicker"><span class="dot"></span>Stratégie de marque — Positionnement</div>
+  <h1>Le positionnement de Knowledgeable.studio</h1>
+  <p class="subhead">Construit strictement sur l'audience de lancement retenue à l'étape précédente. Aucune décision visuelle ici — uniquement stratégie et message.</p>
+  <div class="audience-lock">
+    <span class="ico">Audience verrouillée</span>
+    <p>L'auteur qui republie sa plume en audio — créateurs de newsletter et écrivains indépendants sur Substack, qui veulent un nouveau canal de distribution sans devenir producteurs de podcast.</p>
+  </div>
+</div>
+
+<section id="positioning">
+  <div class="eyebrow">Déclaration de positionnement</div>
+  <h2>Le test "only-we"</h2>
+  <p class="lede">Construite avec le gabarit For / Who / Is the / That / Unlike / We — chaque ligne verrouillée sur les mots et les frustrations exacts remontés de l'audience.</p>
+
+  <div class="positioning-block">
+    <span class="line">Pour <span class="slot">les auteurs de newsletter et créateurs indépendants qui écrivent déjà pour une audience</span></span>
+    <span class="line">Qui <span class="slot">veulent être entendus, pas seulement lus, sans apprendre un nouveau métier de producteur audio</span></span>
+    <span class="line">Knowledgeable.studio est <span class="slot">l'édition audio de ce que vous publiez déjà</span></span>
+    <span class="line">Qui <span class="slot">transforme n'importe quel texte, page ou archive en un épisode à deux voix, publié aussi vite que vous appuyez sur "envoyer"</span></span>
+    <span class="line">Contrairement à <span class="slot">NotebookLM, conçu pour dépouiller une pile de PDF de recherche, et à Jellypod ou Wondercraft, conçus pour des gens qui produisent déjà un podcast</span></span>
+    <span class="line">Nous <span class="slot">partons de ce qu'un auteur a déjà publié n'importe où sur le web — pas seulement en PDF — et renvoyons l'épisode vers son audience existante, sans enregistrement, sans montage, sans conversion manuelle</span></span>
+  </div>
+
+  <div class="why-box">
+    <b>Pourquoi cette formulation découle de l'audience</b>
+    La recherche a identifié deux frictions précises chez ce segment : NotebookLM n'accepte que du PDF (obligeant à convertir chaque article Substack à la main — Simon Willison, maximumeffort.substack.com), et les outils de production podcast (Jellypod, Wondercraft) supposent que l'utilisateur produit déjà un podcast, alors que ce créateur est un écrivain, pas un producteur. Le bénéfice clé ("aussi vite que vous appuyez sur envoyer") reprend directement leur vocabulaire de distribution et leur attente de rapidité de publication propre au rythme newsletter.
+  </div>
+
+  <div class="only-we-test">
+    <div class="test-card fail">
+      <h4>Ce que NotebookLM ne peut pas revendiquer</h4>
+      <p>Son narratif de marque est "outil de recherche pour dépouiller des documents" — pas "extension de la voix éditoriale d'un créateur qui publie déjà."</p>
+    </div>
+    <div class="test-card fail">
+      <h4>Ce que Jellypod / Wondercraft ne peuvent pas revendiquer</h4>
+      <p>Leur promesse s'adresse à des gens qui produisent déjà un podcast (hôtes, distribution Spotify/Apple) — pas à un auteur qui n'a jamais fait de podcast.</p>
+    </div>
+    <div class="test-card fail">
+      <h4>Ce que vibecasting.fm ne peut pas revendiquer</h4>
+      <p>Rival direct sur la même niche, mais cadré uniquement "Substack to podcast" — nous couvrons site, PDF, YouTube et sujet libre : l'édition audio de tout ce que l'auteur a publié, pas d'un seul canal.</p>
+    </div>
+  </div>
+</section>
+
+<section id="values">
+  <div class="eyebrow">Valeurs de marque</div>
+  <h2>Quatre valeurs, chacune une réponse à une frustration nommée</h2>
+
+  <div class="values-grid">
+    <div class="value-card">
+      <span class="value-num">01</span>
+      <h3>La distribution avant la documentation</h3>
+      <p>Notre mesure de succès n'est pas "combien de sources avez-vous organisées" mais "combien de personnes en plus vous ont entendu". On n'est pas un notebook de recherche.</p>
+      <div class="why-box"><b>Découle de</b>Motivation centrale du segment : "ouvrir un nouveau canal de distribution" — pas gérer des documents.</div>
+    </div>
+    <div class="value-card">
+      <span class="value-num">02</span>
+      <h3>Zéro travail de production en plus</h3>
+      <p>Pas de co-animateur à trouver, pas de calendrier d'enregistrement, pas de montage. L'auteur écrit ; l'épisode existe.</p>
+      <div class="why-box"><b>Découle de</b>Frustration nommée : ces créateurs ne veulent pas "devenir producteurs de podcast" pour republier ce qu'ils écrivent déjà.</div>
+    </div>
+    <div class="value-card">
+      <span class="value-num">03</span>
+      <h3>N'importe quelle source, une seule édition</h3>
+      <p>Site, PDF, vidéo YouTube ou simple sujet : tout entre par la même porte et ressort dans le même format reconnaissable.</p>
+      <div class="why-box"><b>Découle de</b>Friction documentée : NotebookLM = PDF uniquement, vibecasting.fm = Substack uniquement. C'est le vide exact entre les deux.</div>
+    </div>
+    <div class="value-card">
+      <span class="value-num">04</span>
+      <h3>Sonner comme soi, pas comme tout le monde</h3>
+      <p>Une voix d'épisode reconnaissable qui prolonge la signature éditoriale de l'auteur, pas une des "deux voix génériques" qu'on entend partout.</p>
+      <div class="why-box"><b>Découle de</b>Plainte répétée sur les voix NotebookLM "toujours identiques, ça devient irritant" — un créateur qui a une marque à défendre ne peut pas se permettre de sonner générique.</div>
+    </div>
+  </div>
+</section>
+
+<section id="category">
+  <div class="eyebrow">Nom de catégorie</div>
+  <h2>Sortir de "générateur de podcast IA"</h2>
+  <p class="lede">"Générateur de podcast IA" est un terme de fonctionnalité, déjà revendiqué par Podcastfy, AutoContent API, Monica AI et une dizaine d'autres. Il ne dit rien sur pour qui c'est fait, et n'est possédable par personne.</p>
+
+  <div class="category-claim">
+    <span style="font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--voice-a);">Catégorie revendiquée</span>
+    <div class="term">L'édition audio</div>
+    <p style="margin:0;">Knowledgeable.studio ne se présente pas comme un outil qui "génère des podcasts", mais comme le créateur de <b>l'édition audio</b> de ce qu'un auteur publie — au même sens qu'un journal a une "édition du week-end" ou un livre une "édition augmentée". Le mot "édition" appartient déjà au vocabulaire éditorial des auteurs de newsletter ; aucun concurrent ne l'utilise pour se positionner.</p>
+  </div>
+
+  <div class="why-box" style="margin-top:1rem;">
+    <b>Pourquoi ce mot précisément</b>
+    Le champ lexical relevé chez ce segment ("repurpose", "distribution", "newsletter to podcast") est un champ lexical d'édition et de republication, pas de production audio. "Édition" capture cette logique sans emprunter le vocabulaire technique ("audio overview", "generator") que la cible ne prononce jamais spontanément.
+  </div>
+</section>
+
+<section id="voice">
+  <div class="eyebrow">Ton de voix</div>
+  <h2>Parler en pair, pas en fournisseur SaaS</h2>
+  <p class="lede">Le ton part du constat inverse des marques concurrentes déjà observées dans la recherche : Jellypod se décrit comme une solution "révolutionnaire", NotebookLM communique en langage produit d'entreprise. Notre audience — des auteurs — repère et rejette ce vocabulaire marketing gonflé, car c'est exactement le type de prose qu'ils passent leur carrière à éviter.</p>
+
+  <div class="scrollbox">
+    <table class="voice-table">
+      <thead><tr><th>Principe</th><th>En pratique</th><th>Pourquoi</th></tr></thead>
+      <tbody>
+        <tr><td>Direct, pas ronflant</td><td>"Votre dernier post, en épisode." plutôt que "Débloquez le potentiel audio de votre contenu."</td><td>Ce sont des rédacteurs : une prose qui se regarde écrire les perd immédiatement.</td></tr>
+        <tr><td>Concret, pas abstrait</td><td>Toujours montrer un exemple réel (un post existant devenu épisode) plutôt que décrire la fonctionnalité.</td><td>Vocabulaire relevé côté audience : "repurpose", "distribution" — des mots d'action, pas de concept.</td></tr>
+        <tr><td>Pair à pair, pas fournisseur</td><td>S'adresser à "vous qui écrivez" et non à "nos utilisateurs" ou "notre communauté".</td><td>Le segment se définit par son métier d'auteur, pas par sa relation à un outil.</td></tr>
+        <tr><td>Sobre sur l'IA</td><td>Ne jamais vendre la prouesse technique ; vendre le résultat (plus d'audience) et taire le mot "IA" quand possible.</td><td>La recherche montre une lassitude déjà installée face au format ("infotainment de faible qualité" sur Hacker News) — vendre la technologie renforce le scepticisme, vendre le résultat le contourne.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="scrollbox" style="margin-top:1rem;">
+    <table>
+      <thead><tr><th>Canal</th><th>Ajustement de ton</th></tr></thead>
+      <tbody>
+        <tr><td>Substack (canal principal)</td><td>Le plus proche du ton de marque pur : peer-to-peer, cas concrets d'auteurs, aucune emphase marketing.</td></tr>
+        <tr><td>Reddit</td><td>Transparent et sans détour, présence fondateur assumée, réponses techniques directes aux objections — le style qui gagne la confiance des communautés déjà citées (r/notebooklm, Hacker News).</td></tr>
+        <tr><td>Twitter/X</td><td>Court, montre plutôt qu'annonce : extraits d'épisodes générés, avant/après d'un post devenu audio.</td></tr>
+        <tr><td>Instagram / TikTok</td><td>Registre le plus démonstratif — mais reste secondaire tant que l'audience prioritaire n'y vit pas ; à activer surtout pour l'acquisition étudiante future, pas au lancement.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="eyebrow">Architecture de marque</div>
+  <h2>Branded House — une seule marque, un ton qui varie</h2>
+  <p class="lede">Recommandation : garder une <b>Branded House</b> (une marque mère unique, déclinée en ton selon le canal) plutôt qu'une House of Brands ou un modèle Endorsed, tant que le lancement reste concentré sur ce seul segment.</p>
+
+  <div class="architecture-diagram">
+    <div class="arch-master">Knowledgeable.studio</div>
+    <div>même nom, même promesse, même voix de marque partout ↓ seul le registre de ton change par canal</div>
+    <div class="arch-channels">
+      <span class="arch-channel">Substack — voix pleine, peer-to-peer</span>
+      <span class="arch-channel">Reddit — voix directe, fondateur visible</span>
+      <span class="arch-channel">Twitter/X — voix courte, démonstrative</span>
+      <span class="arch-channel">Instagram/TikTok — voix montrée, secondaire</span>
+    </div>
+  </div>
+
+  <div class="why-box" style="margin-top:1.2rem;">
+    <b>Pourquoi Branded House et pas autre chose</b>
+    Une House of Brands ou un modèle Endorsed (sous-marques par canal) supposent des audiences suffisamment distinctes pour justifier des identités séparées — c'est prématuré : un seul segment est verrouillé pour le lancement, et fragmenter la marque avant d'avoir gagné une reconnaissance sur ce segment dilue l'équité qu'on cherche justement à construire. De plus, la confiance de cette audience spécifique (des auteurs qui prêtent leur propre voix éditoriale à l'outil) dépend d'une marque perçue comme cohérente et stable, pas comme un ensemble de comptes disparates. Le seul point de vigilance : si Knowledgeable.studio active un jour le segment étudiant (retenu comme secondaire dans l'analyse d'audience), un modèle <b>Endorsed</b> léger deviendrait pertinent — une sous-marque du type "Study Mode by Knowledgeable.studio" pour ne pas diluer le narratif "édition audio pour auteurs" avec un usage académique. Décision à revisiter à ce moment-là, pas maintenant.
+  </div>
+</section>
+
+<footer>
+  Positionnement construit exclusivement sur le segment "auteur qui republie sa plume en audio", retenu à l'étape de profilage d'audience précédente. Aucun élément visuel ou graphique n'a été décidé à ce stade — architecture, valeurs, ton et catégorie relèvent uniquement de la stratégie de message.
+</footer>

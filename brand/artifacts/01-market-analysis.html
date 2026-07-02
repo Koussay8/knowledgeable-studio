@@ -1,0 +1,498 @@
+<title>Knowledgeable.studio — Analyse marché & audience</title>
+<style>
+  :root{
+    --paper:#F5F4F0;
+    --paper-raised:#FBFAF7;
+    --ink:#191817;
+    --ink-soft:#5B564E;
+    --line:#DEDAD1;
+    --voice-a:#B84A24;
+    --voice-a-tint:#F1DFD3;
+    --voice-b:#1F6F6B;
+    --voice-b-tint:#DCE9E7;
+    --good:#3F7D4E;
+    --warn:#A8721E;
+    --risk:#A33B2E;
+    --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 6rem;
+  }
+  ::selection{ background:var(--voice-a-tint); color:var(--ink); }
+  a{ color:var(--voice-b); text-decoration-thickness:1px; text-underline-offset:2px; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--voice-b); outline-offset:3px; border-radius:2px; }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 1.5rem; }
+  .masthead{
+    max-width:920px; margin:0 auto; padding:3.5rem 1.5rem 2.5rem;
+    border-bottom:1px solid var(--line);
+  }
+  .kicker{
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--ink-soft); display:flex; gap:0.6rem; align-items:center; margin-bottom:1rem;
+  }
+  .kicker .dot{ width:6px; height:6px; border-radius:50%; background:var(--voice-a); display:inline-block; }
+  h1{
+    font-family:var(--serif); font-weight:500; font-size:clamp(1.9rem, 4vw, 2.7rem);
+    line-height:1.12; margin:0 0 0.9rem; text-wrap:balance; letter-spacing:-0.01em;
+  }
+  .subhead{ font-size:1.05rem; color:var(--ink-soft); max-width:56ch; text-wrap:pretty; margin:0; }
+  .meta-row{ display:flex; gap:1.5rem; margin-top:1.6rem; flex-wrap:wrap; }
+  .meta-item{ font-size:0.8rem; color:var(--ink-soft); }
+  .meta-item b{ color:var(--ink); font-weight:600; display:block; font-size:0.95rem; }
+
+  section{ max-width:920px; margin:0 auto; padding:3rem 1.5rem 0; }
+  .eyebrow{
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--voice-a); margin:0 0 0.6rem; display:flex; align-items:center; gap:0.5rem;
+  }
+  .eyebrow::after{ content:""; flex:1; height:1px; background:var(--line); }
+  h2{ font-family:var(--serif); font-weight:500; font-size:1.5rem; margin:0 0 1rem; letter-spacing:-0.01em; }
+  h3{ font-family:var(--serif); font-weight:500; font-size:1.12rem; margin:0 0 0.4rem; }
+  p{ margin:0 0 0.9rem; max-width:68ch; }
+  .lede{ font-size:1.08rem; color:var(--ink-soft); max-width:66ch; }
+
+  .exec-list{ list-style:none; margin:0; padding:0; display:grid; gap:0.7rem; }
+  .exec-list li{
+    display:grid; grid-template-columns:20px 1fr; gap:0.7rem; align-items:baseline;
+    font-size:0.95rem; max-width:70ch;
+  }
+  .exec-list li::before{ content:"–"; color:var(--voice-a); font-weight:600; }
+
+  .scrollbox{ overflow-x:auto; border:1px solid var(--line); border-radius:4px; background:var(--paper-raised); }
+  table{ border-collapse:collapse; width:100%; min-width:640px; font-size:0.86rem; }
+  caption{ text-align:left; font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); padding:0.7rem 0.9rem 0; }
+  th, td{ text-align:left; padding:0.65rem 0.9rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th{ font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); font-weight:600; background:var(--paper); position:sticky; top:0; }
+  tbody tr:last-child td{ border-bottom:none; }
+  tbody tr:hover{ background:rgba(184,74,36,0.04); }
+  td.num, th.num{ font-family:var(--mono); font-variant-numeric:tabular-nums; }
+  .pill{
+    display:inline-block; font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.04em;
+    padding:0.15rem 0.5rem; border-radius:20px; white-space:nowrap;
+  }
+  .pill.threat-high{ background:#F6DCD6; color:var(--risk); }
+  .pill.threat-med{ background:#F3E5D0; color:var(--warn); }
+  .pill.threat-low{ background:#DDEAE0; color:var(--good); }
+
+  .profiles-grid{ display:grid; grid-template-columns:1fr; gap:1.1rem; margin-top:1.2rem; }
+  .profile-card{
+    border:1px solid var(--line); border-radius:6px; background:var(--paper-raised);
+    padding:1.4rem 1.5rem 1.5rem; position:relative; overflow:hidden;
+  }
+  .profile-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:4px;
+  }
+  .profile-card[data-tone="a"]::before{ background:var(--voice-a); }
+  .profile-card[data-tone="b"]::before{ background:var(--voice-b); }
+  .profile-card[data-tone="n"]::before{ background:var(--ink-soft); }
+  .profile-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; margin-bottom:0.7rem; }
+  .profile-name{ font-family:var(--serif); font-size:1.28rem; font-weight:500; margin:0; }
+  .profile-tag{ font-size:0.85rem; color:var(--ink-soft); margin:0.15rem 0 0; }
+  .awareness-badge{
+    font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em;
+    padding:0.25rem 0.6rem; border-radius:3px; border:1px solid var(--line); color:var(--ink-soft);
+    white-space:nowrap; flex-shrink:0;
+  }
+  .profile-body{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.6rem; margin-top:1rem; }
+  @media (max-width:600px){ .profile-body{ grid-template-columns:1fr; } }
+  .field-label{ font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--voice-a); margin:0 0 0.35rem; }
+  .field-label.b{ color:var(--voice-b); }
+  .field p{ margin:0; font-size:0.9rem; }
+  .field ul{ margin:0; padding-left:1.1rem; font-size:0.9rem; }
+  .field li{ margin-bottom:0.2rem; }
+  .vocab-row{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.3rem; }
+  .vocab-chip{
+    font-family:var(--mono); font-size:0.74rem; background:var(--paper); border:1px solid var(--line);
+    padding:0.2rem 0.5rem; border-radius:3px; color:var(--ink);
+  }
+  .platform-row{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.3rem; }
+  .platform-chip{
+    font-size:0.78rem; font-weight:600; padding:0.2rem 0.55rem; border-radius:20px;
+    background:var(--voice-b-tint); color:var(--voice-b);
+  }
+  .signal-strip{
+    margin-top:1.1rem; padding-top:0.9rem; border-top:1px dashed var(--line);
+    font-size:0.85rem; color:var(--ink-soft);
+  }
+  .signal-strip b{ color:var(--ink); }
+
+  .verdict-card{
+    border:1px solid var(--voice-a); border-radius:6px; background:linear-gradient(180deg, var(--voice-a-tint) 0%, var(--paper-raised) 140px);
+    padding:1.8rem 1.7rem; margin-top:1.4rem;
+  }
+  .verdict-label{
+    font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--voice-a);
+    display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem;
+  }
+  .verdict-title{ font-family:var(--serif); font-size:1.7rem; font-weight:500; margin:0 0 0.8rem; letter-spacing:-0.01em; }
+  .verdict-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin-top:1.3rem; }
+  @media (max-width:600px){ .verdict-grid{ grid-template-columns:1fr; } }
+  .verdict-grid h4{ font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin:0 0 0.5rem; }
+  .verdict-grid ul{ margin:0; padding-left:1.1rem; font-size:0.9rem; }
+  .verdict-grid li{ margin-bottom:0.35rem; }
+
+  .exclude-table{ margin-top:1rem; }
+  .stat-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden; margin-top:1.3rem; }
+  @media (max-width:700px){ .stat-row{ grid-template-columns:1fr 1fr; } }
+  .stat{ background:var(--paper-raised); padding:1rem 1.1rem; }
+  .stat .num{ font-family:var(--mono); font-size:1.5rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .stat .lbl{ font-size:0.78rem; color:var(--ink-soft); margin-top:0.15rem; }
+
+  footer{ max-width:920px; margin:3.5rem auto 0; padding:1.6rem 1.5rem 0; border-top:1px solid var(--line); font-size:0.78rem; color:var(--ink-soft); }
+</style>
+
+<div class="masthead">
+  <div class="kicker"><span class="dot"></span>Analyse de marché — Discovery report</div>
+  <h1>Qui doit écouter Knowledgeable.studio en premier</h1>
+  <p class="subhead">Positionnement, paysage concurrentiel et profilage d'audience pour un générateur de podcasts IA à deux voix — alternative grand public à NotebookLM.</p>
+  <div class="meta-row">
+    <div class="meta-item"><b>2 juillet 2026</b>Date de l'analyse</div>
+    <div class="meta-item"><b>7 concurrents</b>directs et indirects cartographiés</div>
+    <div class="meta-item"><b>5 segments</b>d'audience identifiés</div>
+  </div>
+</div>
+
+<section id="exec">
+  <div class="eyebrow">Résumé exécutif</div>
+  <ul class="exec-list">
+    <li>NotebookLM domine le volume (10M d'utilisateurs, 2M générant des podcasts) mais reste perçu comme un outil de productivité, pas un produit grand public agréable à écouter : voix figées, zéro contrôle éditorial, un seul format.</li>
+    <li>Le champ concurrentiel se scinde en trois strates : NotebookLM (généraliste géant), une vague de studios pro B2B (Wondercraft, Jellypod, ElevenLabs GenFM), et le statu quo massif du TTS classique (Speechify, ChatGPT Read Aloud).</li>
+    <li>Cinq segments d'audience émergent des communautés réelles : étudiants, professionnels en veille, créateurs/newsletter writers, développeurs curieux, et public en situation d'accessibilité.</li>
+    <li>Le segment le plus fort en volume (étudiants) est aussi le plus saturé par un concurrent gratuit et déjà installé — ce n'est pas la meilleure porte d'entrée.</li>
+    <li>Le segment recommandé pour le lancement : les <b>créateurs de contenu et auteurs de newsletter</b> qui republient leur écrit en audio — douleur précise, marché déjà validé par un concurrent dédié, forte disposition à payer.</li>
+  </ul>
+</section>
+
+<section id="competitors">
+  <div class="eyebrow">Paysage concurrentiel</div>
+  <h2>Trois strates, un vide au milieu</h2>
+  <p class="lede">NotebookLM a créé la catégorie ; personne n'a encore construit le produit grand public simple, agréable et personnalisable qu'elle appelle.</p>
+
+  <div class="stat-row">
+    <div class="stat"><div class="num">10M</div><div class="lbl">utilisateurs NotebookLM (nov. 2024)</div></div>
+    <div class="stat"><div class="num">2M+</div><div class="lbl">générant des podcasts audio</div></div>
+    <div class="stat"><div class="num">50–55M</div><div class="lbl">utilisateurs Speechify (statu quo TTS)</div></div>
+    <div class="stat"><div class="num">50k</div><div class="lbl">membres sur r/notebooklm</div></div>
+  </div>
+
+  <div class="scrollbox" style="margin-top:1.6rem;">
+    <table>
+      <caption>Concurrents directs et indirects</caption>
+      <thead>
+        <tr><th>Acteur</th><th>Cible</th><th>Prix</th><th>Faiblesse exploitable</th><th>Menace</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Google NotebookLM</b></td>
+          <td>Étudiants, chercheurs, entreprises</td>
+          <td>Gratuit</td>
+          <td>2 voix fixes, aucune édition post-génération, un seul format</td>
+          <td><span class="pill threat-high">Élevée</span></td>
+        </tr>
+        <tr>
+          <td><b>ElevenLabs GenFM</b></td>
+          <td>Grand public, lecteurs mobiles</td>
+          <td>Gratuit (app ElevenReader)</td>
+          <td>Marque associée à la synthèse vocale, pas au podcast</td>
+          <td><span class="pill threat-high">Élevée</span></td>
+        </tr>
+        <tr>
+          <td><b>Podcastfy</b> (open source)</td>
+          <td>Développeurs</td>
+          <td>Gratuit, nécessite clés API</td>
+          <td>Aucune interface no-code, pas grand public</td>
+          <td><span class="pill threat-low">Faible</span></td>
+        </tr>
+        <tr>
+          <td><b>Wondercraft</b></td>
+          <td>Marketing / L&amp;D B2B</td>
+          <td>25–60 $/mois</td>
+          <td>Positionné studio pro, prix élevé, pas simple</td>
+          <td><span class="pill threat-med">Moyenne</span></td>
+        </tr>
+        <tr>
+          <td><b>Jellypod</b></td>
+          <td>Créateurs de podcast pro</td>
+          <td>25–47 $/mois</td>
+          <td>Orienté publication, pas consommation rapide</td>
+          <td><span class="pill threat-med">Moyenne</span></td>
+        </tr>
+        <tr>
+          <td><b>vibecasting.fm</b></td>
+          <td>Auteurs Substack</td>
+          <td>Freemium (niche)</td>
+          <td>Petit acteur, faible notoriété — mais valide la demande</td>
+          <td><span class="pill threat-low">Faible</span></td>
+        </tr>
+        <tr>
+          <td><b>Speechify / ChatGPT Read Aloud</b></td>
+          <td>Grand public (statu quo)</td>
+          <td>Gratuit à 139 $/an</td>
+          <td>Lecture mono-voix, aucun format conversationnel</td>
+          <td><span class="pill threat-med">Moyenne</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:1rem; font-size:0.86rem; color:var(--ink-soft);">Sources : notebooklm.google/audio, worldmetrics.org, murf.ai, howtogeek.com, jellypod.com, wondercraft.ai, elevenlabs.io, speechify.com, github.com/souzatharsis/podcastfy, vibecasting.fm.</p>
+</section>
+
+<section id="audience">
+  <div class="eyebrow">Profilage d'audience</div>
+  <h2>Cinq segments réels, tirés des communautés en ligne</h2>
+  <p class="lede">Construits à partir de discussions Reddit, Hacker News, TikTok et Substack — pas d'archétypes génériques.</p>
+
+  <div class="profiles-grid">
+
+    <article class="profile-card" data-tone="a">
+      <div class="profile-head">
+        <div>
+          <h3 class="profile-name">L'étudiant en sprint de révision</h3>
+          <p class="profile-tag">Lycée, licence, master, doctorat — pic d'usage en période d'examens</p>
+        </div>
+        <span class="awareness-badge">Product-Aware</span>
+      </div>
+      <div class="profile-body">
+        <div class="field">
+          <p class="field-label">Motivations</p>
+          <ul>
+            <li>Transformer 20 à 50 sources (slides, PDF, notes de cours) en un format qu'on peut écouter en marchant, en transport, entre deux tâches</li>
+            <li>Réviser en "apprentissage passif" sans rouvrir les documents</li>
+          </ul>
+        </div>
+        <div class="field">
+          <p class="field-label b">Frustrations</p>
+          <ul>
+            <li>Voix toujours identiques, "ça devient irritant au bout d'une semaine"</li>
+            <li>Durée fixe 6–15 min, aucun contrôle</li>
+            <li>Plafond de sources par notebook, pas de croisement entre projets</li>
+          </ul>
+        </div>
+        <div class="field">
+          <p class="field-label">Vocabulaire</p>
+          <div class="vocab-row">
+            <span class="vocab-chip">study guide</span>
+            <span class="vocab-chip">exam hacks</span>
+            <span class="vocab-chip">cram</span>
+            <span class="vocab-chip">deep dive</span>
+          </div>
+        </div>
+        <div class="field">
+          <p class="field-label b">Plateforme</p>
+          <div class="platform-row">
+            <span class="platform-chip">TikTok (#studytok)</span>
+            <span class="platform-chip">Reddit r/GetStudying</span>
+          </div>
+        </div>
+      </div>
+      <div class="signal-strip"><b>Signal :</b> le plus fort en volume — r/notebooklm ≈ 50k membres, hashtag #studytok viral en période d'examens, forte traction chez les étudiants médecine/soins infirmiers. Mais déjà capté par un NotebookLM gratuit et institutionnellement ancré (800k étudiants).</div>
+    </article>
+
+    <article class="profile-card" data-tone="b">
+      <div class="profile-head">
+        <div>
+          <h3 class="profile-name">Le pro en veille continue</h3>
+          <p class="profile-tag">Consultant, juriste, product manager, chercheur en entreprise</p>
+        </div>
+        <span class="awareness-badge">Solution-Aware</span>
+      </div>
+      <div class="profile-body">
+        <div class="field">
+          <p class="field-label">Motivations</p>
+          <ul>
+            <li>Digérer rapports, contrats, papers denses sans y passer sa soirée</li>
+            <li>Transformer sa pile de lecture professionnelle en trajet domicile-travail utile</li>
+          </ul>
+        </div>
+        <div class="field">
+          <p class="field-label b">Frustrations</p>
+          <ul>
+            <li>Imprécisions factuelles rendant l'outil "inutilisable pour citer directement"</li>
+            <li>Pas de recherche web complémentaire aux documents fournis</li>
+          </ul>
+        </div>
+        <div class="field">
+          <p class="field-label">Vocabulaire</p>
+          <div class="vocab-row">
+            <span class="vocab-chip">source-grounded</span>
+            <span class="vocab-chip">workflow</span>
+            <span class="vocab-chip">briefing</span>
+          </div>
+        </div>
+        <div class="field">
+          <p class="field-label b">Plateforme</p>
+          <div class="platform-row">
+            <span class="platform-chip">LinkedIn</span>
+            <span class="platform-chip">Hacker News</span>
+            <span class="platform-chip">Substack</span>
+          </div>
+        </div>
+      </div>
+      <div class="signal-strip"><b>Signal :</b> TAM large (28% des Fortune 500 utilisent déjà NotebookLM) mais audience diffuse, coûteuse à cibler, et déjà partiellement servie par les outils existants.</div>
+    </article>
+
+    <article class="profile-card" data-tone="a">
+      <div class="profile-head">
+        <div>
+          <h3 class="profile-name">L'auteur qui republie sa plume en audio</h3>
+          <p class="profile-tag">Écrivain de newsletter, blogueur, créateur solo</p>
+        </div>
+        <span class="awareness-badge">Problem-Aware</span>
+      </div>
+      <div class="profile-body">
+        <div class="field">
+          <p class="field-label">Motivations</p>
+          <ul>
+            <li>Ouvrir un nouveau canal de distribution (podcast) sans réenregistrer sa voix chaque semaine</li>
+            <li>Faire vivre son archive écrite dans un format audio pour les auditeurs qui ne lisent plus</li>
+          </ul>
+        </div>
+        <div class="field">
+          <p class="field-label b">Frustrations</p>
+          <ul>
+            <li>NotebookLM n'accepte que du PDF, pas du HTML — conversion manuelle de chaque article</li>
+            <li>Pas d'outil no-code dédié "texte écrit → podcast" grand public</li>
+          </ul>
+        </div>
+        <div class="field">
+          <p class="field-label">Vocabulaire</p>
+          <div class="vocab-row">
+            <span class="vocab-chip">newsletter to podcast</span>
+            <span class="vocab-chip">repurpose</span>
+            <span class="vocab-chip">distribution</span>
+          </div>
+        </div>
+        <div class="field">
+          <p class="field-label b">Plateforme</p>
+          <div class="platform-row">
+            <span class="platform-chip">Substack</span>
+            <span class="platform-chip">Twitter/X</span>
+          </div>
+        </div>
+      </div>
+      <div class="signal-strip"><b>Signal :</b> niche qualifiée avec douleur précise et documentée (Simon Willison, maximumeffort.substack.com), déjà un concurrent dédié — vibecasting.fm — preuve que la demande existe et se monétise.</div>
+    </article>
+
+    <article class="profile-card" data-tone="n">
+      <div class="profile-head">
+        <div>
+          <h3 class="profile-name">Le développeur curieux</h3>
+          <p class="profile-tag">Ingénieur, hobbyiste IA, lecteur de Hacker News</p>
+        </div>
+        <span class="awareness-badge">Most-Aware</span>
+      </div>
+      <div class="profile-body">
+        <div class="field">
+          <p class="field-label">Motivations</p>
+          <ul>
+            <li>Contrôle total du script, du multilingue, du choix de modèle</li>
+          </ul>
+        </div>
+        <div class="field">
+          <p class="field-label b">Frustrations</p>
+          <ul>
+            <li>Juge le format "infotainment de faible qualité" quand il n'a pas de contrôle</li>
+          </ul>
+        </div>
+        <div class="field">
+          <p class="field-label">Vocabulaire</p>
+          <div class="vocab-row">
+            <span class="vocab-chip">programmatic</span>
+            <span class="vocab-chip">self-hosted</span>
+          </div>
+        </div>
+        <div class="field">
+          <p class="field-label b">Plateforme</p>
+          <div class="platform-row">
+            <span class="platform-chip">Hacker News</span>
+            <span class="platform-chip">GitHub</span>
+          </div>
+        </div>
+      </div>
+      <div class="signal-strip"><b>Signal :</b> déjà servi gratuitement par Podcastfy en open source — faible volonté de payer pour un produit no-code fermé.</div>
+    </article>
+
+    <article class="profile-card" data-tone="n">
+      <div class="profile-head">
+        <div>
+          <h3 class="profile-name">L'apprenant en situation d'accessibilité</h3>
+          <p class="profile-tag">Dyslexie, troubles visuels, apprenants auditifs, non-natifs</p>
+        </div>
+        <span class="awareness-badge">Unaware</span>
+      </div>
+      <div class="profile-body">
+        <div class="field">
+          <p class="field-label">Motivations</p>
+          <ul>
+            <li>Accéder à un contenu écrit dense via un format qui correspond à son mode d'apprentissage</li>
+          </ul>
+        </div>
+        <div class="field">
+          <p class="field-label b">Frustrations</p>
+          <ul>
+            <li>Peu d'outils pensés pour ce besoin dès la conception</li>
+          </ul>
+        </div>
+        <div class="field">
+          <p class="field-label">Vocabulaire</p>
+          <div class="vocab-row">
+            <span class="vocab-chip">accessibilité</span>
+            <span class="vocab-chip">apprenant auditif</span>
+          </div>
+        </div>
+        <div class="field">
+          <p class="field-label b">Plateforme</p>
+          <div class="platform-row">
+            <span class="platform-chip">Instagram EdTech</span>
+            <span class="platform-chip">Blogs enseignants</span>
+          </div>
+        </div>
+      </div>
+      <div class="signal-strip"><b>Signal :</b> légitimité forte dans la littérature EdTech (Dr. Catlin Tucker) mais très peu de communauté organique visible — segment réel, difficile à atteindre en direct au lancement.</div>
+    </article>
+
+  </div>
+</section>
+
+<section id="verdict">
+  <div class="eyebrow">Recommandation</div>
+  <div class="verdict-card">
+    <div class="verdict-label">Segment de lancement</div>
+    <h2 class="verdict-title">Les auteurs qui republient leur plume en audio</h2>
+    <p>C'est le seul segment qui combine les trois conditions d'un lancement réussi : une <b>douleur précise et documentée</b> (friction PDF-only, pas d'outil no-code dédié), une <b>demande déjà validée par le marché</b> (vibecasting.fm existe et facture ce besoin), et une <b>disposition à payer réelle</b> — un créateur qui monétise déjà sa newsletter investit naturellement dans un nouveau canal de distribution, contrairement à un étudiant qui cherche l'option gratuite par défaut.</p>
+
+    <div class="verdict-grid">
+      <div>
+        <h4>Pourquoi ce segment gagne</h4>
+        <ul>
+          <li>Plateforme concentrée et adressable directement : Substack, Twitter/X — pas besoin de budget publicitaire massif, le founder-led content marketing suffit à démarrer</li>
+          <li>Awareness du problème déjà élevée : ils ont déjà cherché "newsletter to podcast", contrairement aux segments qui ne savent pas encore que le besoin peut être résolu</li>
+          <li>Cycle de conversion court : le podcast généré devient un canal de croissance direct pour leur propre audience, ROI visible dès le premier épisode</li>
+          <li>Acquisition virale native : chaque podcast publié porte la marque Knowledgeable.studio devant l'audience du créateur</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pourquoi les autres restent secondaires</h4>
+        <ul>
+          <li><b>Étudiants</b> — volume le plus fort, mais NotebookLM y est gratuit et institutionnellement ancré (800k étudiants) ; très faible volonté de payer. Bon canal de <i>notoriété virale</i> (TikTok), mauvais moteur de revenu au lancement.</li>
+          <li><b>Pros en veille</b> — TAM large mais audience diffuse et coûteuse à cibler ; segment d'expansion une fois la traction créateurs installée, pas un point d'entrée.</li>
+          <li><b>Développeurs</b> — déjà servis gratuitement par Podcastfy en open source ; volume trop faible pour justifier l'effort de conquête.</li>
+          <li><b>Accessibilité</b> — légitimité forte mais communauté organique quasi invisible ; à traiter comme argument de positionnement transversal, pas comme segment de lancement à part entière.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Sources principales : notebooklm.google/audio · worldmetrics.org · jeffsu.org · howtogeek.com · murf.ai · jellypod.com · wondercraft.ai · elevenlabs.io · speechify.com · github.com/souzatharsis/podcastfy · aitooldiscovery.com/guides/notebooklm-reddit · news.ycombinator.com (id 41693087, 41871262, 43848325) · maximumeffort.substack.com · simonw.substack.com · vibecasting.fm · catlintucker.com · g2.com. Compilé via recherche web en direct, juillet 2026.
+</footer>
